@@ -1136,7 +1136,9 @@ html,body{overflow-x:clip}
 .fab-container .fab-option {white-space:normal;}
 .fab-container button:focus-visible,.fab-container a:focus-visible {outline:2px solid #8b7355;outline-offset:3px;}
 </style>
-</head>
+<style id="ttb-unified-css">
+#navbar.ttb-nav{position:sticky;top:0;z-index:1000;background:#faf8f5f5;border-bottom:1px solid #e8d5a3;padding:14px 5%;display:block;backdrop-filter:blur(12px);font-family:Montserrat,Arial,sans-serif}#navbar.ttb-nav .nav-container{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1400px;margin:auto}#navbar.ttb-nav .nav-logo{font:600 20px Georgia,serif;letter-spacing:1px;text-decoration:none;color:#2c2a28}#navbar.ttb-nav .nav-links{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;position:static;width:auto;background:none;transform:none;opacity:1;visibility:visible;box-shadow:none}#navbar.ttb-nav .nav-links a{font:500 12px Montserrat,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#5a5652;text-decoration:none;padding:6px 0}#navbar.ttb-nav a[aria-current=page]{color:#795e49;border-bottom:2px solid #b18a46}#navbar.ttb-nav .mobile-menu-btn{display:none;background:none;border:0;color:#2c2a28;padding:8px;margin:0;font:inherit}#navbar.ttb-nav .mobile-menu-btn span{display:block;width:24px;height:2px;background:#2c2a28;margin:4px 0} .ttb-footer{background:#f0ebe4!important;color:#2c2a28!important;text-align:center;padding:40px 5% 85px!important;font:14px/1.7 Montserrat,Arial,sans-serif}.ttb-footer a{color:inherit;text-decoration:underline;text-underline-offset:4px}.ttb-footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin:15px 0}.ttb-explore{background:#faf8f5;color:#2c2a28;text-align:center;padding:55px 6%}.ttb-explore h2{font:400 clamp(30px,5vw,48px) Georgia,serif}.ttb-explore-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px;margin:25px auto 0}.ttb-explore-grid a{display:block;background:#f0ebe4;border:1px solid #ded3c6;padding:25px;text-decoration:none;color:#2c2a28}.ttb-explore-grid strong{display:block;font:26px Georgia,serif;margin-bottom:10px}.ttb-explore-grid span{display:block;margin-top:12px;color:#795e49;text-decoration:underline}html{scroll-padding-top:80px}@media(max-width:760px){#navbar.ttb-nav .nav-container{flex-wrap:wrap}#navbar.ttb-nav .mobile-menu-btn{display:block}#navbar.ttb-nav .nav-links{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0}#navbar.ttb-nav .nav-links.open{display:flex}#navbar.ttb-nav .nav-links a{display:block;padding:12px 0} .ttb-explore-grid{grid-template-columns:1fr}} 
+</style></head>
 
 <body>
 
@@ -1147,22 +1149,7 @@ html,body{overflow-x:clip}
     </div>
 </div>
 
-<nav class="main-nav" id="navbar">
-    <div class="nav-container">
-        <a href="index.html" class="nav-logo">TTB</a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="nails.html">Nails</a></li>
-            <li><a href="hair.html">Hair</a></li>
-            <li><a href="education.html">Education</a></li>
-            <li><a href="#policies">Policies</a></li>
-        </ul>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </div>
-</nav>
+<nav id="navbar" class="main-nav ttb-nav" aria-label="Main navigation"><div class="nav-container"><a class="nav-logo" href="index.html">TOPTOTIPSBEAUTY</a><button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button><ul id="navLinks" class="nav-links"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="hair.html">Hair</a></li><li><a href="nails.html">Nails</a></li><li><a href="education.html">Education</a></li><li><a href="index.html#policies">Policies</a></li></ul></div></nav>
 
 <section class="campaign-opening" aria-label="Toptotipsbeauty editorial campaign"><div class="campaign-art"><img class="campaign-photo" src="hero-editorial.png" onerror="this.onerror=null;this.src='Lavender%20Nail%20Art%20Editorial%20Portrait.png'" width="1088" height="1446" alt="Water-wave hair and lavender fruit nail art" fetchpriority="high"><img class="campaign-brand" src="ttb-logo.png" onerror="this.onerror=null;this.src='logo.png'" alt="Toptotipsbeauty — Where details matters"></div></section>
 
@@ -1180,7 +1167,7 @@ html,body{overflow-x:clip}
     <img src="hair-icon.jpg" alt="Hair extensions" style="width: 100%; height: 100%; object-fit: cover;">
 </div>
             <div class="service-content">
-                <span class="price-tag">Starting at $50</span>
+                <span class="price-tag">From $475</span>
                 <h3>Hand-Tied Extensions</h3>
                 <p>Custom matched feather extensions installed with precision. The safest method for fine or thinning hair. Mobile service available. <em>Hair cost extra—DM for custom quote.</em></p>
                 <span class="service-link">Explore Hair <span>→</span></span>
@@ -1192,7 +1179,7 @@ html,body{overflow-x:clip}
     <img src="nail-icon.jpg" alt="Hair extensions" style="width: 100%; height: 100%; object-fit: cover;">
 </div>
             <div class="service-content">
-                <span class="price-tag">$35 with Installation</span>
+                <span class="price-tag">From $25</span>
                 <h3>Custom Press-Ons</h3>
                 <p>Handmade nails from your inspiration photos. Builder gel or acrylic base options. Mobile manicure service available with add-ons.</p>
                 <span class="service-link">Shop Nails <span>→</span></span>
@@ -1307,23 +1294,7 @@ html,body{overflow-x:clip}
     </button>
 </div>
 
-<footer>
-    <div class="footer-content">
-        <div class="footer-logo">Toptotipsbeauty</div>
-        <p class="footer-tagline">Luxury Beauty Tailored To You</p>
-        
-        <div class="social-links">
-            <a href="https://instagram.com/toptotipsnails" target="_blank" aria-label="Nails Instagram">📸</a>
-            <a href="https://instagram.com/toptotipshair" target="_blank" aria-label="Hair Instagram">💇</a>
-            <a href="mailto:toptotipsbeauty@gmail.com" aria-label="Email">✉️</a>
-        </div>
-        
-        <div class="footer-bottom">
-            <p>© 2026 Toptotipsbeauty. All rights reserved.</p>
-            <p>Peterborough, Ontario | Serving surrounding areas</p>
-        </div>
-    </div>
-</footer>
+<footer class="ttb-footer"><strong style="font:26px Georgia,serif">Toptotipsbeauty</strong><p>Luxury Beauty Tailored To You</p><div class="ttb-footer-links"><a href="index.html">Home</a><a href="hair.html">Hair</a><a href="nails.html">Nails</a><a href="education.html">Education</a></div><div class="ttb-footer-links"><a href="deposit.html">Deposits</a><a href="payments-refunds.html">Payments &amp; Refunds</a><a href="cancellation.html">Cancellation</a></div><div class="ttb-footer-links"><a href="https://instagram.com/toptotipshair">Hair Instagram</a><a href="https://instagram.com/toptotipsnails">Nails Instagram</a><a href="https://m.me/toptotipsnails">Messenger</a></div><p>© 2026 Toptotipsbeauty · Peterborough, Ontario</p></footer>
 
 <script>
 window.addEventListener('load', () => {
@@ -1485,5 +1456,5 @@ if ('ontouchstart' in window) {
 
 </script>
 
-</body>
+<script>(function(){const b=document.getElementById('mobileMenuBtn'),n=document.getElementById('navLinks');const sync=()=>b.setAttribute('aria-expanded',String(n.classList.contains('open')));new MutationObserver(sync).observe(n,{attributes:true,attributeFilter:['class']});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.classList.remove('active');b.focus()}});sync()})();</script></body>
 </html>
