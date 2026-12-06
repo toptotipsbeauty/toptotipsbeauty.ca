@@ -50,7 +50,6 @@ h1, h2, h3 {
     line-height: 1.2;
 }
 
-/* ===== PAGE LOADER ===== */
 .page-loader {
     position: fixed;
     top: 0;
@@ -104,25 +103,29 @@ h1, h2, h3 {
     50% { transform: scale(1.05); opacity: 0.8; }
 }
 
-/* ===== NAVIGATION ===== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 .main-nav {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
+    background: rgba(250, 248, 245, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     z-index: 1000;
-    padding: 1.5rem 4%;
-    background: transparent;
-    border-bottom: none;
+    padding: 1rem 5%;
     transition: all 0.4s ease;
+    border-bottom: 1px solid transparent;
 }
 
 .main-nav.scrolled {
-    background: rgba(250, 248, 245, 0.92);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
-    padding: 1rem 4%;
+    padding: 0.8rem 5%;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
 }
 
 .nav-container {
@@ -135,30 +138,30 @@ h1, h2, h3 {
 
 .nav-logo {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.3rem;
+    font-size: 1.5rem;
     font-weight: 600;
     color: var(--charcoal);
     text-decoration: none;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    opacity: 0;
-    animation: fadeInDown 1s ease 0.3s forwards;
+    letter-spacing: 2px;
+    transition: color 0.3s;
+}
+
+.nav-logo:hover {
+    color: var(--champagne);
 }
 
 .nav-links {
     display: flex;
-    gap: 3rem;
+    gap: 2.5rem;
     list-style: none;
-    opacity: 0;
-    animation: fadeInDown 1s ease 0.5s forwards;
 }
 
 .nav-links a {
     text-decoration: none;
-    color: var(--charcoal);
-    font-size: 0.72rem;
+    color: var(--warm-gray);
+    font-size: 0.85rem;
     font-weight: 500;
-    letter-spacing: 2.5px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     position: relative;
     padding: 0.5rem 0;
@@ -192,7 +195,6 @@ h1, h2, h3 {
     border: none;
     cursor: pointer;
     padding: 5px;
-    z-index: 1001;
 }
 
 .mobile-menu-btn span {
@@ -203,75 +205,214 @@ h1, h2, h3 {
     border-radius: 2px;
 }
 
-/* ===== HERO ===== */
 .hero {
     min-height: 100vh;
-    position: relative;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
+    align-items: center;
     text-align: center;
+    padding: 120px 20px 80px;
+    position: relative;
     overflow: hidden;
 }
 
-.hero-bg {
+.hero::before {
+    content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: url('hero-editorial.png') no-repeat center center;
-    background-size: cover;
-    z-index: 0;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(212,175,55,0.03) 0%, transparent 70%);
+    animation: rotate 30s linear infinite;
+    pointer-events: none;
 }
 
-/* Focus on model's face & hands on wide screens */
-@media (min-aspect-ratio: 16/9) {
-    .hero-bg {
-        background-position: center 25%;
-    }
-}
-
-.hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgba(250,248,245,0.25) 0%, transparent 25%, transparent 75%, rgba(250,248,245,0.35) 100%);
-    z-index: 1;
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
-    padding: 120px 5% 80px;
-}
-
-.hero-logo {
-    max-width: 520px;
-    width: 85%;
+    max-width: 900px;
     opacity: 0;
-    transform: scale(0.9) translateY(30px);
-    animation: logoReveal 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
-    filter: drop-shadow(0 15px 40px rgba(44,42,40,0.12));
+    transform: translateY(30px);
+    animation: fadeInUp 1s ease 0.8s forwards;
 }
 
-@keyframes logoReveal {
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
+.logo-container {
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
 }
 
-@keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+.logo {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: var(--white);
+    padding: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    transition: transform 0.6s ease, box-shadow 0.6s;
+    animation: float 6s ease-in-out infinite;
 }
 
-@keyframes fadeInDown {
-    from { opacity: 0; transform: translateY(-15px); }
-    to { opacity: 1; transform: translateY(0); }
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
 }
 
-/* ===== VIDEO SECTION ===== */
+.logo:hover {
+    transform: scale(1.05) rotate(5deg);
+    box-shadow: 0 30px 80px rgba(212, 175, 55, 0.2);
+}
+
+.logo-fallback {
+    width: 180px;
+    height: 180px;
+    background: linear-gradient(135deg, #d4af37 0%, #f0e68c 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    animation: float 6s ease-in-out infinite;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    margin-bottom: 1rem;
+    color: var(--charcoal);
+    letter-spacing: -1px;
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--warm-gray);
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+}
+
+.hero-tagline {
+    font-size: 1.1rem;
+    color: var(--soft-brown);
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.cta-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 50px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--champagne) 0%, var(--champagne-light) 100%);
+    color: var(--white);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.6s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(212, 175, 55, 0.4);
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--charcoal);
+    border-color: var(--charcoal);
+}
+
+.btn-secondary:hover {
+    background: var(--charcoal);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+    cursor: pointer;
+}
+
+.scroll-text {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+}
+
+.scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--champagne), transparent);
+    animation: scrollBounce 2s infinite;
+}
+
+@keyframes scrollBounce {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(10px); opacity: 0.5; }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
 .video-section {
     padding: 100px 5%;
     background: var(--white);
@@ -354,7 +495,6 @@ h1, h2, h3 {
     margin: 0 auto;
 }
 
-/* ===== SERVICES ===== */
 .services-preview {
     padding: 100px 5%;
     background: linear-gradient(to bottom, var(--cream), var(--porcelain));
@@ -460,7 +600,6 @@ h1, h2, h3 {
     margin-bottom: 1rem;
 }
 
-/* ===== WHY SECTION ===== */
 .why-section {
     padding: 120px 5%;
     background: var(--white);
@@ -527,7 +666,6 @@ h1, h2, h3 {
     transform: scaleX(1);
 }
 
-/* ===== TESTIMONIALS ===== */
 .testimonials {
     padding: 100px 5%;
     background: linear-gradient(to bottom, var(--porcelain), var(--cream));
@@ -646,7 +784,6 @@ h1, h2, h3 {
     transform: scale(1.3);
 }
 
-/* ===== POLICIES ===== */
 .policies {
     padding: 100px 5%;
     background: var(--white);
@@ -721,7 +858,6 @@ h1, h2, h3 {
     line-height: 1.7;
 }
 
-/* ===== FAB ===== */
 .fab-container {
     position: fixed;
     bottom: 30px;
@@ -813,7 +949,6 @@ h1, h2, h3 {
     color: var(--white);
 }
 
-/* ===== FOOTER ===== */
 footer {
     background: var(--charcoal);
     color: var(--porcelain);
@@ -876,7 +1011,6 @@ footer {
     opacity: 0.6;
 }
 
-/* ===== MOBILE ===== */
 @media (max-width: 768px) {
     .nav-links {
         position: fixed;
@@ -899,6 +1033,7 @@ footer {
 
     .mobile-menu-btn {
         display: flex;
+        z-index: 1001;
     }
 
     .mobile-menu-btn.active span:nth-child(1) {
@@ -913,9 +1048,23 @@ footer {
         transform: rotate(-45deg) translate(7px, -6px);
     }
 
-    .hero-logo {
-        max-width: 360px;
-        width: 90%;
+    .hero {
+        padding: 100px 5% 60px;
+    }
+
+    .logo, .logo-fallback {
+        width: 140px;
+        height: 140px;
+    }
+
+    .cta-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
     }
 
     .services-grid {
@@ -948,6 +1097,44 @@ footer {
         scroll-behavior: auto;
     }
 }
+
+/* Campaign and founder refresh */
+.page-loader{display:none}
+.campaign-opening{width:100%;background:#e4cbbb;display:flex;justify-content:center;overflow:hidden}
+.campaign-art{position:relative;width:min(100%,150.48svh);margin:0 auto;line-height:0}
+.campaign-photo{display:block;width:100%;height:auto;border:0;border-radius:0;box-shadow:none}
+.campaign-brand{position:absolute;right:2%;bottom:3%;width:40%;height:auto;opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+.campaign-brand.visible{opacity:1;transform:none}
+.founder-section{padding:90px 24px 65px;text-align:center;background:var(--cream,#faf8f5)}
+.founder-copy{max-width:760px;margin:auto;opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.founder-copy.visible{opacity:1;transform:none}
+.founder-copy p{margin:0 auto 18px;line-height:1.85;font-size:1.08rem}
+.founder-signature{font-family:Georgia,serif;font-style:italic;font-size:1.5rem;color:#8b7355;margin:28px 0 4px}
+.founder-values{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:30px 0;color:#8b7355;font-size:.9rem}
+.founder-section .cta-group{justify-content:center;margin-top:28px}
+@media(max-width:600px){.founder-section{padding:55px 20px}.campaign-brand{width:40%;right:2%;bottom:3%}}
+@media(prefers-reduced-motion:reduce){.campaign-brand,.founder-copy{opacity:1;transform:none;transition:none}}
+
+
+/* Two-screen scroll-linked campaign */
+html,body{overflow-x:clip}
+.campaign-opening{height:200vh;height:200svh;display:block;overflow:visible;background:#e4cbbb;position:relative}
+.campaign-art{position:sticky;top:0;width:100%;height:100vh;height:100svh;overflow:hidden;margin:0;line-height:0;--hero-p:0;--hero-scale:1;--hero-y:0px;--hero-x:0px;--brand-opacity:0}
+.campaign-photo{position:absolute;left:50%;top:0;width:auto;height:100%;max-width:none;transform-origin:50% 0;transform:translateX(-50%) translate(var(--hero-x),var(--hero-y)) scale(var(--hero-scale));will-change:transform}
+.campaign-brand,.campaign-brand.visible{position:absolute;right:var(--brand-right,3%);bottom:3%;width:var(--brand-width,25%);max-width:260px;height:auto;opacity:var(--brand-opacity);transform:none;transition:none;pointer-events:none;z-index:2}
+@media(prefers-reduced-motion:reduce){.campaign-opening{height:auto}.campaign-art{position:relative;height:auto;overflow:visible}.campaign-photo{position:static;width:100%;height:auto;transform:none}.campaign-brand,.campaign-brand.visible{opacity:1;width:35%;right:3%;bottom:3%}}
+
+</style>
+<style>
+.fab-container {bottom: max(18px, env(safe-area-inset-bottom)); right: max(18px, env(safe-area-inset-right)); z-index: 1001; gap: 12px;}
+.fab-container .fab {width:auto; height:48px; padding:0 19px; gap:9px; border-radius:999px; background:#2c2a28; color:#e8d5a3; border:1px solid #d4af37; font:600 15px inherit; font-family:inherit; font-size:15px; font-weight:600; box-shadow:0 5px 20px #0003;}
+.fab-container .fab:hover {transform:translateY(-2px);}
+.fab-container .fab-menu {width:min(285px,calc(100vw - 36px)); box-sizing:border-box; padding:16px; background:#faf8f5; border:1px solid #e8d5a3; border-radius:16px; box-shadow:0 8px 30px #0002; visibility:hidden; max-height:calc(100dvh - 100px); overflow:auto;}
+.fab-container .fab-menu.open {visibility:visible;}
+.chat-intro {color:#2c2a28; font-size:15px; line-height:1.5;}
+.chat-intro p {font-size:13px; margin:6px 0 0; color:#5a5652;}
+.fab-container .fab-option {white-space:normal;}
+.fab-container button:focus-visible,.fab-container a:focus-visible {outline:2px solid #8b7355;outline-offset:3px;}
 </style>
 </head>
 
@@ -977,33 +1164,9 @@ footer {
     </div>
 </nav>
 
-<!-- NEW HERO: Full-screen editorial image with centered logo -->
-<section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-        <img src="ttb-logo.png" alt="Toptotipsbeauty - Where Details Matters" class="hero-logo" onerror="this.style.display='none'">
-    </div>
-</section>
+<section class="campaign-opening" aria-label="Toptotipsbeauty editorial campaign"><div class="campaign-art"><img class="campaign-photo" src="hero-editorial.png" onerror="this.onerror=null;this.src='Lavender%20Nail%20Art%20Editorial%20Portrait.png'" width="1088" height="1446" alt="Water-wave hair and lavender fruit nail art" fetchpriority="high"><img class="campaign-brand" src="ttb-logo.png" onerror="this.onerror=null;this.src='logo.png'" alt="Toptotipsbeauty — Where details matters"></div></section>
 
-<section class="video-section" id="video">
-    <div class="section-header">
-        <span class="section-tag">Meet Your Artist</span>
-        <h2 class="section-title">Experience The Craft</h2>
-    </div>
-    
-    <div class="video-container">
-        <div class="video-wrapper">
-            <video controls poster="video-poster.jpg" preload="metadata">
-                <source src="intro.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-        </div>
-        <div class="video-caption">
-            <p>"Hi, I'm Daria, certified feather extension specialist and founder of Toptotipsbeauty. I provide customized hair and nail services focused on detail, quality, and long-lasting results. Every service is tailored through consultation to ensure it fits you perfectly. Based in Peterborough, I make luxury beauty convenient and accessible."</p>
-        </div>
-    </div>
-</section>
+<section class="founder-section" id="about"><div class="section-header"><span class="section-tag">The heart behind the brand</span><h1 class="section-title">Once a client. Now a specialist.</h1></div><div class="founder-copy"><p>My journey began in the client's chair. Experiencing hair extensions myself inspired me to learn, refine and master the craft.</p><p>Today, Toptotipsbeauty is built on expertise, transparency and personalized care. I believe in quality that lasts, pricing that reflects true value and beauty services that never compromise your comfort.</p><p>Every client deserves to feel heard, understood and confident — and that's the experience I strive to create.</p><div class="founder-signature">With love, Daria</div><p>Founder of Toptotipsbeauty</p><div class="founder-values"><span>Quality that lasts</span><span>Care without compromise</span><span>Expert craftsmanship</span></div><div class="cta-group"><a href="hair.html" class="btn btn-primary">Book Hair Service</a><a href="nails.html" class="btn btn-secondary">Shop Nails</a></div></div></section>
 
 <section class="services-preview">
     <div class="section-header">
@@ -1026,7 +1189,7 @@ footer {
         
         <a href="nails.html" class="service-card">
 <div class="service-image">
-    <img src="nail-icon.jpg" alt="Nail services" style="width: 100%; height: 100%; object-fit: cover;">
+    <img src="nail-icon.jpg" alt="Hair extensions" style="width: 100%; height: 100%; object-fit: cover;">
 </div>
             <div class="service-content">
                 <span class="price-tag">$35 with Installation</span>
@@ -1038,7 +1201,7 @@ footer {
         
         <a href="education.html" class="service-card">
  <div class="service-image">
-    <img src="education-icon.jpg" alt="Education" style="width: 100%; height: 100%; object-fit: cover;">
+    <img src="education-icon.jpg" alt="Hair extensions" style="width: 100%; height: 100%; object-fit: cover;">
 </div>
             <div class="service-content">
                 <span class="price-tag">Learn The Method</span>
@@ -1050,25 +1213,12 @@ footer {
     </div>
 </section>
 
-<section class="why-section">
-    <div class="section-header">
-        <span class="section-tag">Philosophy</span>
-        <h2 class="section-title">Why Choose Me</h2>
-    </div>
-    
-    <div class="why-content">
-        <p class="why-text">
-            Every service begins with <span class="highlight">consultation and intention</span>. I prioritize customization, transparency, and professional execution from start to finish. Products are carefully selected based on your desired outcome, lifestyle, and maintenance expectations.
-            <br><br>
-            My approach focuses on <span class="highlight">longevity, structure, and results</span> that maintain their integrity beyond the appointment. With precision at the heart of my work, you can relax and trust that good things take time—and you'll love the outcome.
-        </p>
-    </div>
-</section>
+
 
 <section class="testimonials">
     <div class="section-header">
-        <span class="section-tag">Testimonials</span>
-        <h2 class="section-title">Client Experiences</h2>
+        <span class="section-tag">Built on trust, not transactions</span>
+        <h2 class="section-title">The women behind our story</h2>
     </div>
     
     <div class="testimonials-slider">
@@ -1076,24 +1226,24 @@ footer {
             <div class="testimonial-card active">
                 <div class="testimonial-content">
                     <div class="quote-icon">"</div>
-                    <p class="testimonial-text">The consultation process was extremely clear and professional. My install lasted beautifully for months, and the mobile service made it so convenient with my schedule.</p>
-                    <div class="testimonial-author">— Amanda T.</div>
+                    <p class="testimonial-text">I drive two hours each way to get my hair done by Daria. That's four hours of driving for a three-hour appointment, but I don't mind at all because I trust her work. It's absolutely worth the journey.</p>
+                    <div class="testimonial-author">— Armaan</div>
                 </div>
             </div>
             
             <div class="testimonial-card">
                 <div class="testimonial-content">
                     <div class="quote-icon">"</div>
-                    <p class="testimonial-text">Everything from deposit to final payment was explained properly. Very structured experience. The hand-tied method is truly a game-changer for my fine hair.</p>
-                    <div class="testimonial-author">— Jasmine R.</div>
+                    <p class="testimonial-text">I didn't even know curly hair extensions existed before meeting Daria! I'm so in love with my curly hair, and whenever someone compliments it, I always recommend her.</p>
+                    <div class="testimonial-author">— Nadera</div>
                 </div>
             </div>
             
             <div class="testimonial-card">
                 <div class="testimonial-content">
                     <div class="quote-icon">"</div>
-                    <p class="testimonial-text">The attention to detail and customization is unmatched. My press-ons look better than salon acrylics and I can reuse them! Highly recommend.</p>
-                    <div class="testimonial-author">— Nicole P.</div>
+                    <p class="testimonial-text">I travel from Scarborough to get my hair done by Daria. I have a sensitive scalp, and she's always so gentle and patient with me. She takes her time and makes sure I'm comfortable throughout the appointment.</p>
+                    <div class="testimonial-author">— Nimra</div>
                 </div>
             </div>
         </div>
@@ -1139,19 +1289,21 @@ footer {
 </section>
 
 <div class="fab-container">
-    <div class="fab-menu" id="fabMenu">
+    <div class="fab-menu" id="fabMenu" inert aria-hidden="true">
+        <div class="chat-intro"><strong>Hey, beautiful! ♡</strong><p>Have a question or something in mind? I’d love to hear from you.</p></div>
         <a href="https://instagram.com/toptotipsnails" target="_blank" class="fab-option">
             <span>📸</span> Nails Instagram
         </a>
         <a href="https://instagram.com/toptotipshair" target="_blank" class="fab-option">
             <span>💇</span> Hair Instagram
         </a>
-        <a href="mailto:toptotipsbeauty@gmail.com" class="fab-option">
+        <a href="https://m.me/toptotipsnails" target="_blank" rel="noopener noreferrer" class="fab-option"><span>💬</span> Nails Messenger</a>
+        <a href="mailto:info@toptotipsbeauty.ca" class="fab-option">
             <span>✉️</span> Email Us
         </a>
     </div>
-    <button class="fab" id="fabBtn" aria-label="Contact options">
-        <span id="fabIcon">💬</span>
+    <button class="fab" id="fabBtn" type="button" aria-label="Let’s Chat" aria-expanded="false" aria-controls="fabMenu">
+        <span id="fabIcon" aria-hidden="true">💬</span><span>Let’s Chat</span>
     </button>
 </div>
 
@@ -1177,7 +1329,7 @@ footer {
 window.addEventListener('load', () => {
     setTimeout(() => {
         document.getElementById('loader').classList.add('hidden');
-    }, 800);
+    }, 1500);
 });
 
 const navbar = document.getElementById('navbar');
@@ -1186,7 +1338,7 @@ let lastScroll = 0;
 window.addEventListener('scroll', () => {
     const currentScroll = window.pageYOffset;
     
-    if (currentScroll > 80) {
+    if (currentScroll > 100) {
         navbar.classList.add('scrolled');
     } else {
         navbar.classList.remove('scrolled');
@@ -1227,7 +1379,7 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, observerOptions);
 
-document.querySelectorAll('.section-header, .video-container, .service-card, .policy-card, .why-text').forEach(el => {
+document.querySelectorAll('.section-header, .service-card, .policy-card, .founder-copy').forEach(el => {
     observer.observe(el);
 });
 
@@ -1238,6 +1390,7 @@ const dots = document.querySelectorAll('.dot');
 function updateTestimonials() {
     testimonialCards.forEach((card, index) => {
         card.classList.remove('active');
+        // Force reflow
         void card.offsetWidth;
         
         if (index === currentTestimonial) {
@@ -1270,23 +1423,16 @@ setInterval(nextTestimonial, 6000);
 const fabBtn = document.getElementById('fabBtn');
 const fabMenu = document.getElementById('fabMenu');
 const fabIcon = document.getElementById('fabIcon');
-let fabOpen = false;
-
-fabBtn.addEventListener('click', () => {
-    fabOpen = !fabOpen;
-    fabMenu.classList.toggle('open', fabOpen);
-    fabIcon.textContent = fabOpen ? '✕' : '💬';
-    fabBtn.style.transform = fabOpen ? 'rotate(45deg)' : 'rotate(0)';
-});
-
-document.addEventListener('click', (e) => {
-    if (!e.target.closest('.fab-container') && fabOpen) {
-        fabOpen = false;
-        fabMenu.classList.remove('open');
-        fabIcon.textContent = '💬';
-        fabBtn.style.transform = 'rotate(0)';
-    }
-});
+function setChat(open) {
+    fabMenu.classList.toggle('open', open);
+    fabMenu.inert = !open;
+    fabMenu.setAttribute('aria-hidden', String(!open));
+    fabBtn.setAttribute('aria-expanded', String(open));
+    fabIcon.textContent = open ? '✕' : '💬';
+}
+fabBtn.addEventListener('click', () => setChat(!fabMenu.classList.contains('open')));
+document.addEventListener('click', e => { if (!e.target.closest('.fab-container')) setChat(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && fabMenu.classList.contains('open')) { setChat(false); fabBtn.focus(); } });
 
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
@@ -1311,6 +1457,32 @@ if ('ontouchstart' in window) {
         });
     });
 }
+
+(() => {
+ const hero=document.querySelector('.campaign-opening'), art=hero.querySelector('.campaign-art');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let queued=false;
+ const clamp=(x)=>Math.max(0,Math.min(1,x));
+ function render(){
+  queued=false;if(reduce.matches)return;
+  const h=art.clientHeight,w=art.clientWidth,r=1088/1446;
+  const p=clamp(-hero.getBoundingClientRect().top/Math.max(1,hero.offsetHeight-h));
+  const t=p*p*(3-2*p);
+  const end=Math.min(1,w/(h*r));
+  const start=Math.max(end*1.75,Math.min(w/(h*r),2.35));
+  const scale=start+(end-start)*t;
+  const y=(h-h*end)*t/2;
+  art.style.setProperty('--hero-scale',scale);
+  art.style.setProperty('--hero-y',y+'px');
+  art.style.setProperty('--brand-opacity',clamp((p-.58)/.35));
+  const imageWidth=h*r*end;
+  art.style.setProperty('--brand-width',Math.min(imageWidth*.38,260)+'px');
+  art.style.setProperty('--brand-right',Math.max(12,(w-imageWidth)/2+imageWidth*.025)+'px');
+ }
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(render)}}
+ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('load',schedule);render();
+})();
+
 </script>
 
 </body>
